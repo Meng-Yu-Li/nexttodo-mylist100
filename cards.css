@@ -1,0 +1,149 @@
+/* 愿望卡片（小组件 / 菜单栏小窗 / 其他插件的 <nt-plugin-card>） */
+.wl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: var(--nt-text);
+}
+.wl-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wl-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nt-text-variant);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wl-value {
+  flex: none;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--nt-primary);
+  font-variant-numeric: tabular-nums;
+}
+.wl-bar {
+  height: 6px;
+  border-radius: var(--nt-radius-button, 999px);
+  background: color-mix(in srgb, var(--nt-text) 10%, transparent);
+  overflow: hidden;
+}
+.wl-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--nt-primary);
+}
+.wl-line {
+  font-size: 12px;
+  color: var(--nt-text-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 2px;
+}
+.wl-item {
+  padding: 6px 8px;
+  border-radius: var(--nt-radius-small, 10px);
+  background: color-mix(in srgb, var(--nt-text) 5%, transparent);
+}
+.wl-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.wl-item-title {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--nt-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wl-item-stars {
+  flex: none;
+  color: var(--nt-color-red);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+.wl-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--nt-text-variant);
+}
+.wl-item-cat {
+  padding: 0 5px;
+  border-radius: var(--nt-radius-button, 999px);
+  background: color-mix(in srgb, var(--nt-primary) 12%, transparent);
+  color: var(--nt-text);
+}
+.wl-item-state {
+  flex: none;
+}
+.wl-item-prog {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wl-item.done .wl-item-title {
+  color: var(--nt-text-variant);
+}
+.wl-item.dropped .wl-item-title {
+  color: var(--nt-text-variant);
+  text-decoration: line-through;
+}
+.wl-more {
+  padding-top: 2px;
+  font-size: 11px;
+  color: var(--nt-text-variant);
+  text-align: center;
+}
+
+.wl-next {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  margin-top: 1px;
+}
+.wl-next-cap {
+  flex: none;
+  font-size: 11px;
+  color: var(--nt-text-variant);
+}
+.wl-next-title {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--nt-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wl-next-meta {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--nt-text-variant);
+  white-space: nowrap;
+}

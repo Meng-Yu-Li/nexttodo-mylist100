@@ -1,0 +1,69 @@
+/* 仅用于本地预览截图：模拟 NextTodo 浅色主题的公开变量与组件外观，不打包进插件。 */
+:root {
+  --nt-surface: #fffdf8;
+  --nt-surface-low: #faf7f0;
+  --nt-surface-container: #f4f0e6;
+  --nt-surface-high: #efeadf;
+  --nt-group: rgba(255, 251, 243, 0.72);
+  --nt-text: #2c2a25;
+  --nt-text-variant: #736d61;
+  --nt-outline: #aaa294;
+  --nt-outline-variant: #e6dfd2;
+  --nt-primary: #2f6b5e;
+  --nt-on-primary: #ffffff;
+  --nt-primary-container: #d6eae4;
+  --nt-on-primary-container: #143f36;
+  --nt-selection: #cfe5de;
+  --nt-on-selection: #0d352d;
+  --nt-success: #2c7a4d;
+  --nt-warn: #b27318;
+  --nt-on-warn: #ffffff;
+  --nt-error: #a8322a;
+  --nt-error-container: #f7deda;
+  --nt-color-red: #d2352c;
+  --nt-radius: 16px;
+  --nt-radius-small: 10px;
+  --nt-radius-button: 24px;
+  --nt-card-margin: 16px;
+  --nt-card-edge: 0 1px 2px rgba(55, 45, 25, 0.07), 0 0 0 1px rgba(55, 45, 25, 0.035);
+  --nt-card-backdrop: blur(14px) saturate(1.05);
+  --nt-title-weight: 700;
+  --nt-title-tracking: -0.02em;
+  --nt-font-weight: 400;
+}
+
+html {
+  /* 模拟带绘画背景图的主题：卡片如果是不透明白块就会明显冲突。 */
+  background:
+    radial-gradient(circle at 18% 12%, rgba(128, 96, 168, 0.5) 0 16%, transparent 34%),
+    radial-gradient(circle at 78% 34%, rgba(214, 150, 76, 0.55) 0 20%, transparent 42%),
+    radial-gradient(circle at 42% 74%, rgba(156, 72, 58, 0.4) 0 22%, transparent 46%),
+    linear-gradient(160deg, #efe3d0 0%, #d9c4ae 45%, #f4ead9 100%) !important;
+  background-attachment: fixed;
+}
+
+input,
+textarea {
+  border: 1px solid var(--nt-outline-variant);
+  background: var(--nt-surface);
+  color: var(--nt-text);
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--nt-primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--nt-outline);
+}
+
+input:disabled {
+  opacity: 0.55;
+}
+
+nt-card {
+  position: relative;
+}

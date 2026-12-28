@@ -1,0 +1,233 @@
+{
+  "name": {
+    "zh": "愿望清单",
+    "en": "MyList100 Wishlist"
+  },
+  "description": {
+    "zh": "记下想实现的愿望，分类可自定义，进度支持数值型",
+    "en": "Keep wishes without a cap, with custom categories and numeric progress"
+  },
+  "author": {
+    "name": "Meng-Yu-Li"
+  },
+  "version": "1.0.8",
+  "api": "1.8",
+  "categories": [
+    "tool"
+  ],
+  "icon": "icon.svg",
+  "screenshots": [
+    "screenshots/phone-list.webp",
+    "screenshots/phone-settings.webp",
+    "screenshots/phone-widget.webp"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "pages": [
+    {
+      "id": "wishlist",
+      "title": {
+        "zh": "愿望清单",
+        "en": "MyList100"
+      },
+      "icon": "icon.svg",
+      "file": "index.html"
+    }
+  ],
+  "settings": "settings.html",
+  "background": "background.html",
+  "cards": {
+    "css": "cards.css"
+  },
+  "agent": {
+    "about": {
+      "zh": "愿望清单保存愿望，每个愿望有标题、分类、心愿值 1–5 星、进度（0–100%，或数值型的目标值/累计值）、备注和状态（active/done/dropped）。不限愿望数量。分类可在设置里自定义，默认 buy 想买、go 想去、learn 想学，wishlist 会返回当前可用分类。数据只存在插件自己的存储，不创建事项，也不涉及金额或链接。先用 wishlist 查看愿望与 ID，再用 add_wish、update_wish、set_wish_status、delete_wish；标记 done 时进度记为 100%。卡片只列出未完成愿望。",
+      "en": "The wishlist keeps any number of wishes, each with a title, category, 1–5 stars, progress 0–100% (or numeric target/current), a note and status (active/done/dropped). Categories are customizable; defaults are buy, go and learn, and wishlist returns available ones. Uses only plugin storage, creates no tasks, has no amounts or links. Call wishlist for IDs, then add_wish, update_wish, set_wish_status or delete_wish; done sets progress to 100%. The card lists unfinished wishes only."
+    },
+    "actions": [
+      {
+        "id": "wishlist",
+        "description": {
+          "zh": "查看愿望清单：统计（总数、愿望中、已实现、已放弃、愿望中平均进度）和符合条件的愿望（ID、标题、分类、心愿值、进度百分比、备注、状态、日期）。只读。",
+          "en": "List the wishlist: totals (total, active, done, dropped, average progress of active wishes) and matching wishes with ID, title, category, stars, progress percent, note, status and dates. Read-only."
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "all",
+                "active",
+                "done",
+                "dropped"
+              ],
+              "description": "只看这种状态；省略为 all"
+            },
+            "category": {
+              "type": "string",
+              "maxLength": 12,
+              "description": "只看这个分类：可传分类名称（如 想买、想去 或自定义名称）或标识（buy、go、learn、all）；省略为 all。当前可用分类见返回的 categories"
+            },
+            "query": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "按标题或备注搜索"
+            }
+          },
+          "additionalProperties": false
+        },
+        "changes": false
+      },
+      {
+        "id": "add_wish",
+        "description": {
+          "zh": "添加一个愿望（状态为愿望中）。用户明确想记下某个愿望时用；标题必填，其余可选。",
+          "en": "Add a wish in the active state. Use when the user asks to note a wish; title is required, the rest optional."
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "description": "愿望的标题"
+            },
+            "category": {
+              "type": "string",
+              "maxLength": 12,
+              "description": "分类名称（默认 想买、想去、想学，或设置里自定义的分类名）或标识 buy/go/learn；add_wish 省略时用第一个分类"
+            },
+            "stars": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5,
+              "description": "心愿值 1–5 星；省略为 3"
+            },
+            "progress": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "实现进度百分比 0–100；省略为 0"
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 500,
+              "description": "备注：为什么想要它、打算什么时候实现等"
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "update_wish",
+        "description": {
+          "zh": "修改一个愿望的标题、分类、心愿值、进度或备注。只传要改的字段；progress 是 0–100 的整数百分比。",
+          "en": "Change a wish's title, category, stars, progress or note. Pass only the fields to change; progress is an integer percent from 0 to 100."
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "wish": {
+              "type": "string",
+              "minLength": 1,
+              "description": "愿望的 ID（推荐，先用 wishlist 查到），或唯一匹配的标题"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "category": {
+              "type": "string",
+              "maxLength": 12,
+              "description": "分类名称（默认 想买、想去、想学，或设置里自定义的分类名）或标识 buy/go/learn；add_wish 省略时用第一个分类"
+            },
+            "stars": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "progress": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "新的进度百分比 0–100"
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 500,
+              "description": "新的备注；空字符串清除"
+            }
+          },
+          "required": [
+            "wish"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "set_wish_status",
+        "description": {
+          "zh": "设置愿望状态：active 愿望中、done 已实现（记录实现日期并把进度记为 100%）、dropped 已放弃。用户说“实现了/放弃了/恢复愿望”时用。",
+          "en": "Set a wish's status: active (wishing), done (achieved, records the day and sets progress to 100%), or dropped (let go). Use when the user says a wish came true, was let go, or should be restored."
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "wish": {
+              "type": "string",
+              "minLength": 1,
+              "description": "愿望的 ID（推荐，先用 wishlist 查到），或唯一匹配的标题"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "active",
+                "done",
+                "dropped"
+              ]
+            },
+            "done_at": {
+              "type": "string",
+              "format": "date",
+              "description": "仅 status 为 done 时可用，YYYY-MM-DD 的实现日期；省略为今天"
+            }
+          },
+          "required": [
+            "wish",
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "delete_wish",
+        "description": {
+          "zh": "删除一个愿望，无法恢复。只在用户明确要求删除时用。",
+          "en": "Delete a wish permanently. Use only when the user explicitly asks to delete it."
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "wish": {
+              "type": "string",
+              "minLength": 1,
+              "description": "愿望的 ID（推荐，先用 wishlist 查到），或唯一匹配的标题"
+            }
+          },
+          "required": [
+            "wish"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ]
+  }
+}

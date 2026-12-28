@@ -1,0 +1,971 @@
+/* 颜色、圆角与间距全部走 NextTodo 主题变量；字体用系统字体；页面自身不铺底色。
+ * 卡片按官方示例（habits）的写法用 --nt-group + --nt-card-edge + --nt-card-backdrop，
+ * 与宿主卡片一样随主题背景图、毛玻璃、深浅色变化；不用不透明的 nt-card。 */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: auto;
+  color: var(--nt-text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* 和 NextTodo 自己的卡片同一套材质：主题有背景图/毛玻璃时用 --nt-group 的半透明纸面和 --nt-card-backdrop 透出背景。 */
+.card {
+  border-radius: var(--nt-radius);
+  background: var(--nt-group);
+  box-shadow: var(--nt-card-edge);
+  -webkit-backdrop-filter: var(--nt-card-backdrop, none);
+  backdrop-filter: var(--nt-card-backdrop, none);
+}
+
+.page {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  /* 留出手机底部悬浮导航栏与安全区的高度，最后一张卡片和保存按钮能滚到栏上方。 */
+  padding: 8px max(var(--nt-card-margin, 16px), 16px) calc(104px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ───────── 顶部统计卡 ───────── */
+
+.hero {
+  margin-bottom: 14px;
+}
+
+.summary-card {
+  padding: 14px 16px 16px;
+}
+
+.summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.hero-sub {
+  min-width: 0;
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--nt-text-variant);
+}
+
+.add-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--nt-radius-button);
+  background: var(--nt-primary);
+  color: var(--nt-on-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-btn:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.add-btn:active:not(:disabled) {
+  opacity: 0.8;
+}
+
+.add-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.add-plus {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.summary-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.summary-main {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.summary-num {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--nt-primary);
+}
+
+.summary-den {
+  font-size: 14px;
+  color: var(--nt-text-variant);
+}
+
+.summary-cap {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: var(--nt-radius-button);
+  background: var(--nt-surface-container);
+  color: var(--nt-text-variant);
+  font-size: 12.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.summary-cap.is-full {
+  background: var(--nt-error-container);
+  color: var(--nt-error);
+}
+
+.summary-progress {
+  display: block;
+  width: 100%;
+}
+
+.summary-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin-top: 10px;
+  color: var(--nt-text-variant);
+  font-size: 12.5px;
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.dot-active {
+  background: var(--nt-primary);
+}
+
+.dot-done {
+  background: var(--nt-success);
+}
+
+.summary-saving {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--nt-text-variant);
+  font-size: 12.5px;
+}
+
+.saving-label {
+  flex: none;
+}
+
+.saving-progress {
+  display: block;
+  flex: 1 1 40px;
+  min-width: 40px;
+}
+
+.saving-numbers {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ───────── 搜索与筛选卡 ───────── */
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 12px;
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-field {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.search-field svg {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--nt-text-variant);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px 0 38px;
+  border-radius: var(--nt-radius-small);
+  font-size: 15px;
+}
+
+.sort-select {
+  flex: none;
+  /* 主题里的下拉框左右留白和箭头较宽，留够宽度显示「最近添加」等四字选项。 */
+  width: 150px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chips nt-chip {
+  flex: none;
+}
+
+/* ───────── 列表 ───────── */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.list-add-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 2px;
+}
+
+.list-add-btn {
+  min-width: 168px;
+}
+
+.list-message {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--nt-text-variant);
+  font-size: 14px;
+}
+
+.empty-wrap {
+  padding: 26px 16px 20px;
+}
+
+.empty-wrap nt-empty {
+  display: block;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0 14px;
+}
+
+.wish-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.wish-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  padding: 10px 12px 10px 4px;
+}
+
+.check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--nt-text-variant);
+  cursor: pointer;
+}
+
+.check-ring {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--nt-outline);
+  border-radius: 50%;
+  color: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.check svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.check.on .check-ring {
+  border-color: var(--nt-primary);
+  background: var(--nt-primary);
+  color: var(--nt-on-primary);
+}
+
+.check.on {
+  color: var(--nt-primary);
+}
+
+.wish-card.dropped .check-ring {
+  border-style: dashed;
+}
+
+.wish-body {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 1px 2px 1px 0;
+  border-radius: var(--nt-radius-small);
+  text-align: left;
+  cursor: pointer;
+}
+
+.wish-body:focus-visible {
+  outline: 2px solid var(--nt-primary);
+  outline-offset: 2px;
+}
+
+.wish-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wish-title {
+  min-width: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--nt-text);
+  overflow-wrap: anywhere;
+}
+
+.stars {
+  flex: none;
+  display: inline-flex;
+  color: var(--nt-outline);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+/* 点亮的心愿值固定用主题预设红，不受当前主题主色/警告色影响，深浅色下都保持红色。 */
+.star.on {
+  color: var(--nt-color-red);
+}
+
+.wish-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  color: var(--nt-text-variant);
+  font-size: 12.5px;
+}
+
+.cat-tag {
+  padding: 1px 8px;
+  border-radius: var(--nt-radius-button);
+  background: var(--nt-surface-container);
+  color: var(--nt-text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.state-done {
+  color: var(--nt-success);
+  font-weight: 600;
+}
+
+.state-dropped {
+  color: var(--nt-text-variant);
+}
+
+.wish-progress-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.wish-progress {
+  display: block;
+  width: 100%;
+}
+
+.wish-progress-text {
+  color: var(--nt-text-variant);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wish-note {
+  display: -webkit-box;
+  margin: 2px 0 0;
+  overflow: hidden;
+  color: var(--nt-text-variant);
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.wish-card.done .wish-title {
+  color: var(--nt-text-variant);
+}
+
+.wish-card.dropped .wish-title {
+  color: var(--nt-text-variant);
+  text-decoration: line-through;
+}
+
+/* ───────── 通用按钮 ───────── */
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: var(--nt-radius-button);
+  background: var(--nt-primary);
+  color: var(--nt-on-primary);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-btn:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.primary-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--nt-radius-button);
+  background: var(--nt-surface-container);
+  color: var(--nt-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary-btn:hover {
+  background: color-mix(in srgb, var(--nt-text) 6%, var(--nt-surface-container));
+}
+
+.empty-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--nt-radius-button);
+  background: var(--nt-primary);
+  color: var(--nt-on-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ───────── 表单 ───────── */
+
+#form-view {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.form-state {
+  margin: 0 2px 10px;
+  padding: 8px 12px;
+  border-radius: var(--nt-radius-small);
+  background: var(--nt-primary-container);
+  color: var(--nt-on-primary-container);
+  font-size: 13px;
+}
+
+.form-card {
+  padding: 18px 16px 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin-bottom: 14px;
+}
+
+.field-label {
+  color: var(--nt-text-variant);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.req {
+  color: var(--nt-error);
+}
+
+.text-input,
+.text-area {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--nt-radius-small);
+  font-size: 15px;
+}
+
+.text-area {
+  min-height: 86px;
+  padding: 10px 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.field-select {
+  width: 100%;
+}
+
+.star-picker {
+  display: flex;
+  margin-left: -6px;
+}
+
+.star-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--nt-outline);
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* 点亮的心愿值固定用主题预设红。 */
+.star-btn.on {
+  color: var(--nt-color-red);
+}
+
+.field-hint {
+  color: var(--nt-text-variant);
+  font-size: 12.5px;
+}
+
+.progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 32px;
+}
+
+.numeric-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin: -8px -2px -8px 0;
+  padding: 0 2px;
+  color: var(--nt-text-variant);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+}
+
+.numeric-check {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--nt-primary);
+  cursor: pointer;
+}
+
+.progress-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.progress-slider {
+  --pct: 0%;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: linear-gradient(
+      to right,
+      var(--nt-primary) 0 var(--pct),
+      var(--nt-surface-high) var(--pct) 100%
+    )
+    center / 100% 8px no-repeat;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.progress-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.progress-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -7px;
+  border: 2px solid var(--nt-surface);
+  border-radius: 50%;
+  background: var(--nt-primary);
+  box-shadow: var(--nt-card-edge);
+}
+
+.progress-slider::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.progress-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--nt-surface);
+  border-radius: 50%;
+  background: var(--nt-primary);
+  box-shadow: var(--nt-card-edge);
+}
+
+.progress-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--nt-selection);
+}
+
+.progress-slider:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.progress-unit {
+  flex: none;
+  min-width: 42px;
+  color: var(--nt-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.numeric-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 2px 0 4px;
+}
+
+.num-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  color: var(--nt-text-variant);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.num-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 8px;
+  border-radius: var(--nt-radius-small);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--nt-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.form-error {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: var(--nt-radius-small);
+  background: var(--nt-error-container);
+  color: var(--nt-error);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.status-card {
+  margin-top: 12px;
+  padding: 4px 16px;
+}
+
+.status-actions {
+  display: flex;
+  flex-direction: column;
+}
+
+.status-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--nt-text);
+  font-size: 14.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.status-btn + .status-btn {
+  border-top: 1px solid var(--nt-outline-variant);
+}
+
+.status-btn.danger {
+  color: var(--nt-error);
+}
+
+/* ───────── 设置页 ───────── */
+
+.settings-page {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 8px 16px 40px;
+}
+
+.settings-card {
+  padding: 18px;
+}
+
+.settings-help {
+  margin: 0 0 16px;
+  color: var(--nt-text-variant);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.settings-list {
+  display: grid;
+  gap: 16px;
+}
+
+.settings-widget {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.settings-widget > div {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.settings-widget strong {
+  font-size: 14px;
+}
+
+.settings-widget small {
+  color: var(--nt-text-variant);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.settings-widget nt-switch {
+  flex: none;
+  margin-left: auto;
+}
+
+.settings-note {
+  margin: -6px 0 0;
+  color: var(--nt-text-variant);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.settings-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--nt-outline-variant);
+}
+
+.settings-section-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--nt-text);
+}
+
+.settings-section-help {
+  margin: 0 0 12px;
+  color: var(--nt-text-variant);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cat-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 2px 4px 2px 12px;
+  border-radius: var(--nt-radius-small);
+  background: var(--nt-surface-container);
+}
+
+.cat-name {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.cat-remove {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--nt-radius-button);
+  background: none;
+  color: var(--nt-error);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cat-remove:active {
+  background: var(--nt-error-container);
+}
+
+.cat-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.cat-input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.cat-add-btn {
+  flex: none;
+  padding: 0 16px;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.settings-status {
+  min-height: 20px;
+  margin: 10px 0 0;
+  color: var(--nt-text-variant);
+  font-size: 13px;
+}

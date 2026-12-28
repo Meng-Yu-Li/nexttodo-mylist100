@@ -1,0 +1,4 @@
+node_modules/
+dist/
+tests/preview/_harness.html
+tests/preview/out/
